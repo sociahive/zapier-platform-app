@@ -8,6 +8,7 @@ const authentication = require('./src/authentication')
 const triggers = require('./src/triggers')
 const creates = require('./src/creates')
 const findAccount = require('./src/searches/find-account')
+const findContact = require('./src/searches/find-contact')
 const { errorMessage } = require('./src/lib/api')
 
 const byKey = (list) => Object.fromEntries(list.map((item) => [item.key, item]))
@@ -64,5 +65,5 @@ module.exports = {
 
   triggers: byKey(Object.values(triggers)),
   creates: byKey(Object.values(creates)),
-  searches: byKey([findAccount]),
+  searches: byKey([findAccount, findContact]),
 }

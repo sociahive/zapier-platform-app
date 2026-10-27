@@ -32,6 +32,7 @@ const normalizeTriggered = (payload) => {
     platform: data.platform || null,
     account_id: data.accountId || null,
     sender_id: data.senderId || null,
+    ...(data.contact ? { contact: data.contact } : {}),
   }
 }
 
@@ -46,6 +47,7 @@ const normalizeError = (payload) => {
     execution_id: data.executionId || null,
     error_message: data.errorMessage || null,
     error_node_id: data.errorNodeId || null,
+    ...(data.contact ? { contact: data.contact } : {}),
   }
 }
 
@@ -58,6 +60,16 @@ const triggeredSample = {
   platform: 'instagram',
   account_id: '66f1c0a8e4b0a1b2c3d4e5f7',
   sender_id: '1784140000000000',
+  contact: {
+    id: '6733a1b2c3d4e5f601234567',
+    name: 'Jamie Rivera',
+    email: 'jamie@example.com',
+    phone: null,
+    status: 'active',
+    tags: ['lead'],
+    custom_fields: { Company: 'Rivera Studio' },
+    platform_identities: [{ platform: 'instagram', platform_user_id: '1784140000000000', username: 'jamie.rivera' }],
+  },
 }
 
 const errorSample = {

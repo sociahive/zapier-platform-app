@@ -38,6 +38,7 @@ Status: not listed in the Zapier app directory yet.
 | Action | Turn on Automation | Turns on an automation, after the same checks as the Turn on button in SociaHive. |
 | Action | Turn Off Automation | Turns off an automation and keeps it as a draft. |
 | Search | Find Account | Finds one of your connected accounts by username or name, optionally on one platform. |
+| Search | Find Contact | Finds a contact by ID, by the Sender ID of an automation, or by email, name or username, with its tags and custom fields. |
 
 The instant triggers use REST hooks: turning a Zap on creates a webhook subscription in SociaHive, and turning it off deletes it.
 
@@ -55,10 +56,17 @@ The instant triggers use REST hooks: turning a Zap on creates a webhook subscrip
 | `flows:write` | Turn on Automation, Turn Off Automation |
 | `uploads:write` | Upload Media From URL |
 | `webhooks:write` | Turning instant triggers on and off |
+| `contacts:read` | Find Contact |
 
 - Each Zap with an instant trigger uses one webhook subscription. Zapier subscriptions do not count toward your plan's webhook limit, but an account can have at most 10 active webhook subscriptions of any kind while it adds a Zapier one.
 
 The API allows 120 reads and 30 writes a minute, and 1,000 requests a day across all of them. See [rate limits](https://docs.sociahive.com/rate-limits).
+
+## Contacts
+
+- Find Contact returns a contact with its email, phone, tags and custom fields. Custom fields are listed by their names in SociaHive.
+- Look a contact up by its Contact ID, by the Sender ID from Automation Triggered, or by email, name or username.
+- Automation Triggered and Automation Error also include the person as `contact`, with tags and custom fields by name, when SociaHive knows them.
 
 ## Platforms you can post to
 
