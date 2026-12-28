@@ -1,6 +1,6 @@
 {
   "name": "sociahive-zapier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "The SociaHive app for Zapier: schedule posts, upload media, turn automations on or off, and start Zaps from new posts and automation events.",
   "homepage": "https://www.sociahive.com",

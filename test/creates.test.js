@@ -179,3 +179,49 @@ describe('Find Account', () => {
     expect(byName.map((a) => a.id)).toEqual(['acc2'])
   })
 })
+
+describe('Update YouTube Video', () => {
+  it('sends only the filled-in fields, with the id taken from a link', async () => {
+    const scope = nock(API)
+      .patch('/youtube/videos/dQw4w9WgXcQ', { title: 'New title', tags: ['a'] })
+      .reply(200, { data: { video_id: 'dQw4w9WgXcQ', title: 'New title', tags: ['a'] } })
+    const result = await appTester(App.creates.updateYouTubeVideo.operation.perform, {
+      authData,
+      inputData: { video_id: 'https://youtu.be/dQw4w9WgXcQ?t=3', title: 'New title', tags: ['a', ' '] },
+    })
+    expect(result).toMatchObject({ id: 'dQw4w9WgXcQ', title: 'New title' })
+    scope.done()
+  })
+
+  it('refuses when nothing is filled in', async () => {
+    await expect(
+      appTester(App.creates.updateYouTubeVideo.operation.perform, { authData, inputData: { video_id: 'dQw4w9WgXcQ' } }),
+    ).rejects.toThrow('at least one field')
+  })
+})
+
+describe('Create Post with a video cover', () => {
+  it('puts the cover on the videos only', async () => {
+    nock(API).get('/connected-accounts').reply(200, accounts)
+    const scope = nock(API)
+      .post('/posts', (body) => {
+        expect(body.content.media).toEqual([
+          { type: 'image', url: 'https://cdn.example.com/a.jpg' },
+          { type: 'video', url: 'https://cdn.example.com/b.mp4', cover_url: 'https://cdn.example.com/c.jpg' },
+        ])
+        return true
+      })
+      .reply(201, { data: { id: 'p9', status: 'publishing' } })
+    await appTester(App.creates.createPost.operation.perform, {
+      authData,
+      inputData: {
+        account_id: 'acc1',
+        text: 'Hi',
+        media_urls: ['https://cdn.example.com/a.jpg', 'https://cdn.example.com/b.mp4'],
+        cover_url: 'https://cdn.example.com/c.jpg',
+        when: 'now',
+      },
+    })
+    scope.done()
+  })
+})

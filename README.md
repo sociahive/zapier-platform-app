@@ -35,6 +35,7 @@ Status: not listed in the Zapier app directory yet.
 | Trigger (instant) | Automation Error | Starts the Zap when one of your automations hits an error. Optionally limited to one account or automation. |
 | Action | Create Post | Publishes, schedules, or saves a draft post on one connected account, with text and optional image or video links. |
 | Action | Upload Media From URL | Copies an image or video from a public link into SociaHive, so a post can use it. |
+| Action | Update YouTube Video | Changes the title, description, tags or visibility of a video on your YouTube channel, including one that was not posted through SociaHive. |
 | Action | Turn on Automation | Turns on an automation, after the same checks as the Turn on button in SociaHive. |
 | Action | Turn Off Automation | Turns off an automation and keeps it as a draft. |
 | Search | Find Account | Finds one of your connected accounts by username or name, optionally on one platform. |
@@ -51,7 +52,7 @@ The instant triggers use REST hooks: turning a Zap on creates a webhook subscrip
 |---|---|
 | `accounts:read` | The connection test, the account list, Find Account |
 | `posts:read` | Sample data for Post Published and Post Failed |
-| `posts:write` | Create Post |
+| `posts:write` | Create Post, Update YouTube Video |
 | `flows:read` | The automation list |
 | `flows:write` | Turn on Automation, Turn Off Automation |
 | `uploads:write` | Upload Media From URL |

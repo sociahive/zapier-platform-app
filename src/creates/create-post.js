@@ -12,7 +12,7 @@ const { API_BASE, findAccount } = require('../lib/api')
 
 const VIDEO_EXTENSIONS = /\.(mp4|mov|m4v|webm)(\?|#|$)/i
 
-const mediaItems = (urls, mediaType) =>
+const mediaItems = (urls, mediaType, coverUrl) =>
   (urls || [])
     .map((u) => String(u).trim())
     .filter(Boolean)
@@ -20,6 +20,7 @@ const mediaItems = (urls, mediaType) =>
       type: mediaType === 'video' || (mediaType !== 'image' && VIDEO_EXTENSIONS.test(url)) ? 'video' : 'image',
       url,
     }))
+    .map((item) => (coverUrl && item.type === 'video' ? { ...item, cover_url: coverUrl } : item))
 
 const toUtcIso = (z, value) => {
   const date = new Date(value)
@@ -41,7 +42,7 @@ const perform = async (z, bundle) => {
     timezone: input.timezone || 'UTC',
   }
 
-  const media = mediaItems(input.media_urls, input.media_type)
+  const media = mediaItems(input.media_urls, input.media_type, String(input.cover_url || '').trim())
   if (media.length > 0) body.content.media = media
 
   if (mode === 'schedule') {
@@ -103,6 +104,12 @@ module.exports = {
         required: false,
         choices: { auto: 'Detect from the link', image: 'Image', video: 'Video' },
         default: 'auto',
+      },
+      {
+        key: 'cover_url',
+        label: 'Video Cover URL',
+        required: false,
+        helpText: 'Optional. A public link to an image used as the cover of the video on YouTube, Facebook, Instagram and Pinterest.',
       },
       {
         key: 'when',
