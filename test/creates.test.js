@@ -225,3 +225,22 @@ describe('Create Post with a video cover', () => {
     scope.done()
   })
 })
+
+describe('Create Post with a post type', () => {
+  it('sends the type only when one is chosen', async () => {
+    for (const content_type of ['reel', undefined]) {
+      nock(API).get('/connected-accounts').reply(200, accounts)
+      const scope = nock(API)
+        .post('/posts', (body) => {
+          expect(body.platforms[0].content_type).toBe(content_type)
+          return true
+        })
+        .reply(201, { data: { id: 'p10', status: 'publishing' } })
+      await appTester(App.creates.createPost.operation.perform, {
+        authData,
+        inputData: { account_id: 'acc1', text: 'Hi', media_urls: ['https://cdn.example.com/b.mp4'], content_type },
+      })
+      scope.done()
+    }
+  })
+})

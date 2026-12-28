@@ -2,7 +2,7 @@
  * Action: Create a post on one connected account.
  *
  * Sends POST /api/v1/posts:
- *   { content: { text, media? }, platforms: [{ platform, account_id }],
+ *   { content: { text, media? }, platforms: [{ platform, account_id, content_type? }],
  *     schedule_type, scheduled_at?, timezone }
  * The platform comes from the chosen account. "Save as draft" sends
  * schedule_type "scheduled" with no time, which the API stores as a draft.
@@ -37,7 +37,11 @@ const perform = async (z, bundle) => {
 
   const body = {
     content: { text: input.text || '' },
-    platforms: [{ platform: account.platform, account_id: account.id }],
+    platforms: [{
+      platform: account.platform,
+      account_id: account.id,
+      ...(input.content_type ? { content_type: input.content_type } : {}),
+    }],
     schedule_type: mode === 'now' ? 'immediate' : 'scheduled',
     timezone: input.timezone || 'UTC',
   }
@@ -104,6 +108,13 @@ module.exports = {
         required: false,
         choices: { auto: 'Detect from the link', image: 'Image', video: 'Video' },
         default: 'auto',
+      },
+      {
+        key: 'content_type',
+        label: 'Post Type',
+        required: false,
+        choices: { feed: 'Feed post', reel: 'Reel', story: 'Story' },
+        helpText: 'Optional, for Facebook and Instagram. A reel needs one video, 3 to 90 seconds long on Facebook. Leave empty for other platforms.',
       },
       {
         key: 'cover_url',
