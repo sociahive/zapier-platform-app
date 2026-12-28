@@ -80,7 +80,7 @@ module.exports = {
         key: 'contact_id',
         label: 'Contact ID',
         required: false,
-        helpText: 'The SociaHive contact ID, for example from a newsletter trigger.',
+        helpText: 'The SociaHive contact ID, for example from an earlier step.',
       },
       {
         key: 'sender_id',
